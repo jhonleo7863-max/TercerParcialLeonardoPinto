@@ -1,0 +1,128 @@
+.causas-hero {
+  background: linear-gradient(135deg, #e74c3c, #e67e22);
+  color: white;
+  padding: 3rem 0;
+  text-align: center;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+}
+
+.causas-content {
+  padding: 3rem 0;
+  background: #f8f9fa;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .causas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+
+    .causa-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      .causa-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+
+        .causa-icon {
+          font-size: 2.5rem;
+        }
+
+        h3 {
+          margin: 0;
+          color: #2c3e50;
+        }
+      }
+
+      .causa-descripcion {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .causa-detalles {
+        h4 {
+          color: #e74c3c;
+          margin-bottom: 0.5rem;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+
+          li {
+            padding: 0.25rem 0;
+            color: #666;
+
+            &:before {
+              content: "• ";
+              color: #e74c3c;
+              font-weight: bold;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .navigation-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+
+    .nav-link {
+      background: #8e44ad;
+      color: white;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s;
+
+      &:hover {
+        background: #732d91;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .causas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}

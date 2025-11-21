@@ -1,0 +1,48 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>{{ titulo }}</h1>
+      <h2>{{ subtitulo }}</h2>
+      <p>{{ introduccion }}</p>
+      <div class="hero-buttons">
+        <a routerLink="/causas" class="btn btn-primary">Ver Causas</a>
+        <a routerLink="/paises" class="btn btn-secondary">Países Involucrados</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img [src]="imagenPrincipal" alt="Revoluciones de 1848">
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container">
+    <h2>Datos Importantes</h2>
+    <div class="info-grid">
+      <div *ngFor="let dato of datosImportantes; let i = index" class="info-card">
+        <div class="info-number">{{ i + 1 }}</div>
+        <p>{{ dato }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="links-section">
+  <div class="container">
+    <h2>Explora Más</h2>
+    <div class="links-grid">
+      <a routerLink="/causas" class="link-card">
+        <h3>📚 Causas</h3>
+        <p>Descubre las razones detrás de estas revoluciones</p>
+      </a>
+      <a routerLink="/paises" class="link-card">
+        <h3>🌍 Países</h3>
+        <p>Conoce los países afectados por los levantamientos</p>
+      </a>
+      <a routerLink="/formulario" class="link-card">
+        <h3>💬 Opinión</h3>
+        <p>Comparte tu opinión sobre este periodo histórico</p>
+      </a>
+    </div>
+  </div>
+</section>

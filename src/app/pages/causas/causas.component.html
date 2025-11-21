@@ -1,0 +1,31 @@
+<section class="causas-hero">
+  <div class="container">
+    <h1>Causas de las Revoluciones</h1>
+    <p>Las razones detrás del estallido revolucionario que sacudió Europa en 1848</p>
+  </div>
+</section>
+
+<section class="causas-content">
+  <div class="container">
+    <div class="causas-grid">
+      <div *ngFor="let causa of causas" class="causa-card">
+        <div class="causa-header">
+          <div class="causa-icon">{{ causa.icono }}</div>
+          <h3>{{ causa.titulo }}</h3>
+        </div>
+        <p class="causa-descripcion">{{ causa.descripcion }}</p>
+        <div class="causa-detalles">
+          <h4>Detalles:</h4>
+          <ul>
+            <li *ngFor="let detalle of causa.detalles">{{ detalle }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="navigation-links">
+      <a routerLink="/paises" class="nav-link">→ Ver Países Afectados</a>
+      <a routerLink="/formulario" class="nav-link">→ Dar Mi Opinión</a>
+    </div>
+  </div>
+</section>

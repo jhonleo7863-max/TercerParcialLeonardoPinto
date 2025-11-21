@@ -1,0 +1,44 @@
+<section class="paises-hero">
+  <div class="container">
+    <h1>Países Afectados</h1>
+    <p>Los levantamientos revolucionarios se extendieron por toda Europa en 1848</p>
+  </div>
+</section>
+
+<section class="paises-content">
+  <div class="container">
+    <div class="paises-grid">
+      <div *ngFor="let pais of paises" class="pais-card" (click)="seleccionarPais(pais)">
+        <div class="pais-header">
+          <span class="bandera">{{ pais.bandera }}</span>
+          <h3>{{ pais.nombre }}</h3>
+        </div>
+        <div class="pais-image">
+        </div>
+        <div class="pais-info">
+          <p><strong>Fecha:</strong> {{ pais.fecha }}</p>
+          <p><strong>Resultado:</strong> {{ pais.resultado }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="paisSeleccionado" class="pais-detalle">
+      <h2>Detalles de {{ paisSeleccionado.nombre }}</h2>
+      <div class="detalle-content">
+        <div class="detalle-text">
+          <p>{{ paisSeleccionado.descripcion }}</p>
+          <p><strong>Líder:</strong> {{ paisSeleccionado.lider }}</p>
+          <p><strong>Fecha:</strong> {{ paisSeleccionado.fecha }}</p>
+          <p><strong>Resultado:</strong> {{ paisSeleccionado.resultado }}</p>
+        </div>
+        <div class="detalle-image">
+        </div>
+      </div>
+    </div>
+
+    <div class="page-links">
+      <a routerLink="/causas" class="page-link">← Volver a Causas</a>
+      <a routerLink="/formulario" class="page-link">Dar Opinión →</a>
+    </div>
+  </div>
+</section>

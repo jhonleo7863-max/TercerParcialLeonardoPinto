@@ -1,0 +1,71 @@
+<section class="formulario-hero">
+  <div class="container">
+    <h1>Tu Opinión Importa</h1>
+    <p>Comparte tu perspectiva sobre las Revoluciones de 1848</p>
+  </div>
+</section>
+
+<section class="formulario-content">
+  <div class="container">
+    <div *ngIf="!enviado" class="form-container">
+      <h2>Formulario de Opinión</h2>
+
+      <form (ngSubmit)="enviarFormulario()" #opinionForm="ngForm">
+        <div class="form-group">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" [(ngModel)]="formulario.nombre" required
+            placeholder="Tu nombre completo">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" [(ngModel)]="formulario.email" placeholder="tu@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="paisFavorito">País que más te interesa:</label>
+          <select id="paisFavorito" name="paisFavorito" [(ngModel)]="formulario.paisFavorito">
+            <option value="">Selecciona un país</option>
+            <option *ngFor="let pais of paises" [value]="pais">{{ pais }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Nivel de interés en el tema:</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="interes" value="bajo" [(ngModel)]="formulario.interes"> Bajo
+            </label>
+            <label>
+              <input type="radio" name="interes" value="medio" [(ngModel)]="formulario.interes"> Medio
+            </label>
+            <label>
+              <input type="radio" name="interes" value="alto" [(ngModel)]="formulario.interes"> Alto
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="opinion">Tu opinión:</label>
+          <textarea id="opinion" name="opinion" [(ngModel)]="formulario.opinion" required
+            placeholder="Comparte tus pensamientos sobre las Revoluciones de 1848..." rows="5"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-submit" [disabled]="!formulario.nombre || !formulario.opinion">
+          Enviar Opinión
+        </button>
+      </form>
+    </div>
+
+    <div *ngIf="enviado" class="mensaje-exito">
+      <h2>¡Gracias por tu opinión!</h2>
+      <p>Tu contribución ha sido enviada correctamente.</p>
+      <a routerLink="/" class="btn">Volver al Inicio</a>
+    </div>
+
+    <div class="form-links">
+      <a routerLink="/paises" class="form-link">← Ver Países</a>
+      <a routerLink="/causas" class="form-link">Ver Causas →</a>
+    </div>
+  </div>
+</section>
